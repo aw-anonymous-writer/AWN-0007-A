@@ -1,6 +1,6 @@
 /* ============================================
    AWN-0007-A｜『初詣』特設サイト
-   Design System v2 — Phase 6
+   Design System v2 — Phase 6 + Calendar
    ============================================ */
 
 :root {
@@ -68,7 +68,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Paper grain */
 body::before {
   content: "";
   position: fixed;
@@ -146,10 +145,7 @@ a:hover { color: var(--vermilion); }
   margin-top: 0.9rem;
 }
 
-/* ============================================
-   LANDING
-   ============================================ */
-
+/* LANDING */
 .landing {
   position: relative;
   height: 100vh;
@@ -234,10 +230,7 @@ a:hover { color: var(--vermilion); }
   transition: opacity 0.7s var(--ease-slow);
 }
 
-/* ============================================
-   MAIN SITE
-   ============================================ */
-
+/* MAIN SITE */
 .site {
   opacity: 0;
   pointer-events: none;
@@ -249,7 +242,6 @@ a:hover { color: var(--vermilion); }
   pointer-events: auto;
 }
 
-/* Header */
 .header {
   position: fixed;
   top: 0;
@@ -289,7 +281,6 @@ a:hover { color: var(--vermilion); }
   letter-spacing: 0.08em;
 }
 
-/* Desktop nav */
 .nav {
   display: flex;
   gap: 1.9rem;
@@ -323,7 +314,6 @@ a:hover { color: var(--vermilion); }
   width: 100%;
 }
 
-/* Mobile menu toggle */
 .menu-toggle {
   display: none;
   flex-direction: column;
@@ -356,7 +346,6 @@ a:hover { color: var(--vermilion); }
   transform: translateY(-6px) rotate(-45deg);
 }
 
-/* Hero */
 .hero {
   min-height: 88vh;
   display: flex;
@@ -365,9 +354,7 @@ a:hover { color: var(--vermilion); }
   position: relative;
 }
 
-.hero-content {
-  max-width: 700px;
-}
+.hero-content { max-width: 700px; }
 
 .hero-label {
   font-size: 0.7rem;
@@ -404,11 +391,7 @@ a:hover { color: var(--vermilion); }
   color: var(--text-faint);
 }
 
-/* About + Pillars */
-.about-grid {
-  display: grid;
-  gap: var(--space-xl);
-}
+.about-grid { display: grid; gap: var(--space-xl); }
 
 .about-text p {
   margin-bottom: 1.5em;
@@ -425,9 +408,7 @@ a:hover { color: var(--vermilion); }
   margin: 2.8rem 0;
 }
 
-.pillars {
-  margin-top: 1rem;
-}
+.pillars { margin-top: 1rem; }
 
 .pillars-title {
   font-size: 1rem;
@@ -472,7 +453,6 @@ a:hover { color: var(--vermilion); }
   line-height: 1.8;
 }
 
-/* Characters */
 .char-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -545,7 +525,176 @@ a:hover { color: var(--vermilion); }
   line-height: 1.6;
 }
 
-/* Records */
+/* ========== CALENDAR ==========
+   物語の暦
+   ============================ */
+
+.calendar-intro {
+  max-width: 620px;
+  margin-bottom: 2.2rem;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.calendar-root {
+  margin-top: 1rem;
+}
+
+.calendar-loading {
+  color: var(--text-faint);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+}
+
+.calendar-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.8rem;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid rgba(168, 162, 158, 0.1);
+}
+
+.calendar-today {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--washi);
+}
+
+.calendar-today span {
+  color: var(--vermilion);
+  margin-left: 0.4em;
+}
+
+.calendar-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.calendar-filter {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(168, 162, 158, 0.2);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+
+.calendar-filter:hover,
+.calendar-filter.active {
+  border-color: var(--vermilion-muted);
+  color: var(--washi);
+  background: rgba(139, 58, 58, 0.08);
+}
+
+.calendar-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.cal-event {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1.2rem;
+  padding: 1.3rem 1.4rem;
+  background: var(--ink-soft);
+  border: 1px solid rgba(168, 162, 158, 0.09);
+  position: relative;
+  transition: border-color 0.4s, opacity 0.5s;
+}
+
+.cal-event:hover {
+  border-color: rgba(139, 58, 58, 0.25);
+}
+
+.cal-event.future {
+  opacity: 0.38;
+  filter: grayscale(0.4);
+}
+
+.cal-event.future .cal-event-summary {
+  filter: blur(2.5px);
+  user-select: none;
+}
+
+.cal-event-date {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: var(--ash);
+  line-height: 1.5;
+}
+
+.cal-event-date .time {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  margin-top: 0.15rem;
+}
+
+.cal-event-body {
+  min-width: 0;
+}
+
+.cal-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+
+.cal-type {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid currentColor;
+  opacity: 0.9;
+}
+
+.cal-type[data-type="publication"] { color: #8B3A3A; }
+.cal-type[data-type="story"] { color: #A8A29E; }
+.cal-type[data-type="record"] { color: #6B6560; }
+.cal-type[data-type="death"] { color: #5A2525; background: rgba(90, 37, 37, 0.12); }
+.cal-type[data-type="change"] { color: #B8C8C4; }
+.cal-type[data-type="investigation"] { color: #7A6B5A; }
+.cal-type[data-type="ritual"] { color: #8B3A3A; }
+
+.cal-episode {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  letter-spacing: 0.06em;
+}
+
+.cal-event-title {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  letter-spacing: 0.04em;
+  color: var(--washi);
+  margin-bottom: 0.4rem;
+  font-weight: 400;
+}
+
+.cal-event-summary {
+  font-size: 0.86rem;
+  color: var(--text-dim);
+  line-height: 1.75;
+}
+
+.cal-empty {
+  color: var(--text-faint);
+  font-size: 0.9rem;
+  padding: 2rem 0;
+  text-align: center;
+  letter-spacing: 0.06em;
+}
+
+/* Records / Rituals / Closing / Footer (unchanged from v2) */
 .records-intro {
   max-width: 620px;
   margin-bottom: 2.8rem;
@@ -553,10 +702,7 @@ a:hover { color: var(--vermilion); }
   font-size: 0.95rem;
 }
 
-.record-list {
-  display: grid;
-  gap: 1.4rem;
-}
+.record-list { display: grid; gap: 1.4rem; }
 
 .record-item {
   background: var(--ink-soft);
@@ -566,9 +712,7 @@ a:hover { color: var(--vermilion); }
   transition: border-color 0.5s;
 }
 
-.record-item:hover {
-  border-color: rgba(139, 58, 58, 0.22);
-}
+.record-item:hover { border-color: rgba(139, 58, 58, 0.22); }
 
 .record-item::before {
   content: "";
@@ -604,11 +748,8 @@ a:hover { color: var(--vermilion); }
   font-family: var(--font-serif);
 }
 
-.record-body.faded {
-  opacity: 0.72;
-}
+.record-body.faded { opacity: 0.72; }
 
-/* Rituals */
 .ritual-list {
   display: grid;
   gap: 0;
@@ -653,7 +794,6 @@ a:hover { color: var(--vermilion); }
   display: block;
 }
 
-/* Closing */
 .closing {
   text-align: center;
   padding-block: var(--space-2xl);
@@ -686,7 +826,6 @@ a:hover { color: var(--vermilion); }
   color: var(--washi);
 }
 
-/* Footer */
 .footer {
   padding: 3.5rem 0 2.5rem;
   border-top: 1px solid rgba(168, 162, 158, 0.08);
@@ -712,7 +851,6 @@ a:hover { color: var(--vermilion); }
   letter-spacing: 0.04em;
 }
 
-/* Utilities */
 .unease-text {
   color: var(--cold);
   transition: color 2.2s ease;
@@ -729,14 +867,8 @@ a:hover { color: var(--vermilion); }
   transform: translateY(0);
 }
 
-/* ============================================
-   RESPONSIVE
-   ============================================ */
-
 @media (max-width: 860px) {
-  .menu-toggle {
-    display: flex;
-  }
+  .menu-toggle { display: flex; }
 
   .nav-wrapper {
     position: fixed;
@@ -753,9 +885,7 @@ a:hover { color: var(--vermilion); }
     z-index: 105;
   }
 
-  .nav-wrapper.open {
-    transform: translateX(0);
-  }
+  .nav-wrapper.open { transform: translateX(0); }
 
   .nav {
     flex-direction: column;
@@ -772,25 +902,20 @@ a:hover { color: var(--vermilion); }
     gap: 0.5rem;
   }
 
-  .hero {
-    min-height: 78vh;
-  }
+  .hero { min-height: 78vh; }
 
   .pillar-list li {
     grid-template-columns: 2.6rem 1fr;
   }
+
+  .cal-event {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
 }
 
 @media (max-width: 480px) {
-  .section {
-    padding-block: 4.5rem;
-  }
-
-  .char-card {
-    padding: 1.5rem 1.3rem;
-  }
-
-  .catchcopy {
-    letter-spacing: 0.12em;
-  }
+  .section { padding-block: 4.5rem; }
+  .char-card { padding: 1.5rem 1.3rem; }
+  .catchcopy { letter-spacing: 0.12em; }
 }
