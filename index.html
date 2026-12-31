@@ -58,6 +58,7 @@
           <ul class="nav">
             <li><a href="#about">作品について</a></li>
             <li><a href="#characters">登場人物</a></li>
+            <li><a href="#calendar">物語の暦</a></li>
             <li><a href="#records">記録資料</a></li>
             <li><a href="#rituals">作法の裏</a></li>
             <li><a href="#closing">おわりに</a></li>
@@ -173,6 +174,21 @@
               <p class="char-note unease-text">検査値はすべて正常です。</p>
             </article>
 
+          </div>
+        </div>
+      </section>
+
+      <!-- CALENDAR (placeholder - will be filled in later phases) -->
+      <section class="section" id="calendar" aria-labelledby="calendar-title">
+        <div class="container">
+          <h2 class="section-title fade-in" id="calendar-title">物語の暦</h2>
+          <p class="calendar-intro fade-in">
+            作品内の出来事と公開スケジュールを、現在の日付に応じて表示します。<br>
+            日付が進むにつれて、より多くの「記録」が姿を現します。
+          </p>
+          <div id="calendar-root" class="calendar-root fade-in">
+            <!-- JS will render the calendar here -->
+            <p class="calendar-loading">暦を読み込んでいます…</p>
           </div>
         </div>
       </section>
@@ -305,8 +321,8 @@
             去年、あなたに何か良いことはありましたか？<br>
             そして今年の正月、誰にお礼を言いましたか？
           </p>
-          <a href="https://kakuyomu.jp/" class="closing-link fade-in" target="_blank" rel="noopener noreferrer">
-            カクヨムで読む（準備中）
+          <a href="https://kakuyomu.jp/works/11054822669966961918" class="closing-link fade-in" target="_blank" rel="noopener noreferrer">
+            カクヨムで読む
           </a>
         </div>
       </section>
@@ -324,5 +340,6 @@
   </div><!-- /.site -->
 
   <script src="js/main.js"></script>
+  <script src="js/calendar.js"></script>
 </body>
 </html>
