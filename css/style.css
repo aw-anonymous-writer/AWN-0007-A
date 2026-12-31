@@ -1,0 +1,588 @@
+/* ============================================
+   AWN-0007-A｜『初詣』特設サイト
+   Core Design System
+   ============================================ */
+
+:root {
+  /* Color System */
+  --ink: #0F0F0F;
+  --ink-soft: #1A1A1A;
+  --washi: #E8E2D5;
+  --washi-dim: #D4CDC0;
+  --vermilion: #8B3A3A;
+  --vermilion-muted: #6B2E2E;
+  --unease: #D4E0DC;
+  --ash: #A8A29E;
+  --ash-dark: #6B6560;
+  --cold: #B8C8C4;
+  --text: #E8E2D5;
+  --text-dim: #A8A29E;
+  --text-faint: #6B6560;
+
+  /* Typography */
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", "Noto Serif JP", serif;
+  --font-sans: "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+  --space-2xl: 10rem;
+
+  /* Transitions */
+  --ease-slow: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-slow: 1.2s;
+  --duration-medium: 0.6s;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--ink);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.8;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle paper texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: 
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--duration-medium) var(--ease-slow);
+}
+
+a:hover {
+  color: var(--vermilion);
+}
+
+/* Typography utilities */
+.serif {
+  font-family: var(--font-serif);
+}
+
+.text-dim {
+  color: var(--text-dim);
+}
+
+.text-faint {
+  color: var(--text-faint);
+}
+
+/* Layout containers */
+.container {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-xl);
+  position: relative;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  margin-bottom: var(--space-md);
+  color: var(--washi);
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background: var(--vermilion-muted);
+  margin-top: var(--space-sm);
+}
+
+/* ============================================
+   LANDING
+   ============================================ */
+
+.landing {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  overflow: hidden;
+  z-index: 10;
+}
+
+.landing.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.8s var(--ease-slow);
+}
+
+.torii-wrapper {
+  position: relative;
+  cursor: pointer;
+  transition: transform 1.5s var(--ease-slow);
+}
+
+.torii-wrapper:hover {
+  transform: scale(1.02);
+}
+
+.torii {
+  width: min(320px, 70vw);
+  height: auto;
+  filter: drop-shadow(0 0 40px rgba(139, 58, 58, 0.15));
+  transition: filter 1s var(--ease-slow);
+}
+
+.torii-wrapper:hover .torii {
+  filter: drop-shadow(0 0 60px rgba(139, 58, 58, 0.25));
+}
+
+.catchcopy {
+  margin-top: var(--space-lg);
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+  letter-spacing: 0.18em;
+  color: var(--washi);
+  text-align: center;
+  opacity: 0.92;
+  transition: opacity 0.8s var(--ease-slow);
+}
+
+.landing-hint {
+  position: absolute;
+  bottom: 8vh;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--text-faint);
+  animation: breath 4s ease-in-out infinite;
+}
+
+@keyframes breath {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+/* Passing through the torii */
+.landing.passing .torii-wrapper {
+  transform: scale(3.5) translateY(-8vh);
+  opacity: 0;
+  transition: transform 2.2s var(--ease-slow), opacity 1.8s 0.4s var(--ease-slow);
+}
+
+.landing.passing .catchcopy {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-slow);
+}
+
+/* ============================================
+   MAIN SITE
+   ============================================ */
+
+.site {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.5s 0.3s var(--ease-slow);
+}
+
+.site.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.2rem 0;
+  background: linear-gradient(to bottom, rgba(15,15,15,0.95), transparent);
+  backdrop-filter: blur(4px);
+  transition: background 0.4s;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.2em;
+  color: var(--washi);
+}
+
+.logo span {
+  color: var(--vermilion);
+  font-size: 0.7em;
+  margin-left: 0.4em;
+}
+
+.nav {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav a {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  position: relative;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--vermilion);
+  transition: width 0.4s var(--ease-slow);
+}
+
+.nav a:hover {
+  color: var(--washi);
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* Hero */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  padding-top: 6rem;
+  position: relative;
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.hero-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  color: var(--vermilion);
+  margin-bottom: var(--space-sm);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 7vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  line-height: 1.3;
+  margin-bottom: var(--space-md);
+}
+
+.hero-lead {
+  font-size: 1.05rem;
+  line-height: 2;
+  color: var(--text-dim);
+  margin-bottom: var(--space-lg);
+}
+
+.hero-lead strong {
+  color: var(--washi);
+  font-weight: 500;
+}
+
+.record-id {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--text-faint);
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.about-text p {
+  margin-bottom: 1.4em;
+  color: var(--text-dim);
+}
+
+.about-text p.highlight {
+  color: var(--washi);
+  font-size: 1.15rem;
+  line-height: 2.1;
+  border-left: 2px solid var(--vermilion-muted);
+  padding-left: 1.4rem;
+  margin: 2.5rem 0;
+}
+
+/* Characters */
+.char-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.char-card {
+  background: var(--ink-soft);
+  border: 1px solid rgba(168, 162, 158, 0.12);
+  padding: var(--space-md);
+  position: relative;
+  transition: border-color 0.6s, transform 0.6s;
+}
+
+.char-card:hover {
+  border-color: rgba(139, 58, 58, 0.35);
+  transform: translateY(-4px);
+}
+
+.char-card.cold {
+  background: linear-gradient(165deg, var(--ink-soft) 60%, rgba(212, 224, 220, 0.04));
+}
+
+.char-name {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.3rem;
+}
+
+.char-meta {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  margin-bottom: 1.2rem;
+}
+
+.char-desc {
+  font-size: 0.92rem;
+  color: var(--text-dim);
+  line-height: 1.9;
+}
+
+.char-note {
+  margin-top: 1.4rem;
+  font-size: 0.78rem;
+  color: var(--ash);
+  letter-spacing: 0.05em;
+}
+
+/* Records */
+.records-intro {
+  max-width: 640px;
+  margin-bottom: var(--space-lg);
+  color: var(--text-dim);
+}
+
+.record-list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.record-item {
+  background: var(--ink-soft);
+  border: 1px solid rgba(168, 162, 158, 0.1);
+  padding: var(--space-md);
+  position: relative;
+}
+
+.record-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--vermilion-muted);
+  opacity: 0.5;
+}
+
+.record-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--vermilion);
+  margin-bottom: 0.6rem;
+}
+
+.record-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  margin-bottom: 0.8rem;
+}
+
+.record-body {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+.record-body.faded {
+  opacity: 0.75;
+}
+
+/* Rituals */
+.ritual-list {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: var(--space-lg);
+}
+
+.ritual-item {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: var(--space-md);
+  align-items: start;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(168, 162, 158, 0.1);
+}
+
+.ritual-name {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  color: var(--washi);
+}
+
+.ritual-meaning {
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  line-height: 1.9;
+}
+
+.ritual-meaning .surface {
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.ritual-meaning .under {
+  color: var(--ash);
+  font-size: 0.88rem;
+}
+
+/* Closing */
+.closing {
+  text-align: center;
+  padding-block: var(--space-2xl);
+}
+
+.closing-question {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 4vw, 1.9rem);
+  letter-spacing: 0.12em;
+  line-height: 1.8;
+  margin-bottom: var(--space-lg);
+  color: var(--washi);
+}
+
+.closing-link {
+  display: inline-block;
+  margin-top: var(--space-md);
+  padding: 0.9rem 2.4rem;
+  border: 1px solid var(--vermilion-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--washi);
+  transition: background 0.5s, border-color 0.5s;
+}
+
+.closing-link:hover {
+  background: rgba(139, 58, 58, 0.15);
+  border-color: var(--vermilion);
+  color: var(--washi);
+}
+
+/* Footer */
+.footer {
+  padding: var(--space-lg) 0 var(--space-md);
+  border-top: 1px solid rgba(168, 162, 158, 0.1);
+  text-align: center;
+}
+
+.footer-id {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+  margin-bottom: 0.5rem;
+}
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+  }
+
+  .ritual-item {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .hero {
+    min-height: 80vh;
+  }
+}
+
+/* Utility for cold / unease text */
+.unease-text {
+  color: var(--cold);
+  transition: color 1.5s;
+}
+
+/* Subtle scroll fade-in */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1.2s var(--ease-slow), transform 1.2s var(--ease-slow);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
