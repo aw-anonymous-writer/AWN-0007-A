@@ -5,7 +5,7 @@
 
 > あなたはもう、行っ――逝ってしまいましたか？
 
-**Live URL (GitHub Pages):**  
+**Live URL (GitHub Pages 有効化後):**  
 https://aw-anonymous-writer.github.io/AWN-0007-A/
 
 ---
@@ -43,15 +43,21 @@ https://aw-anonymous-writer.github.io/AWN-0007-A/
 - 純HTML / CSS / Vanilla JS（依存ゼロ）
 - GitHub Pages対応
 - モバイルファースト＋デスクトップ最適化
-- アクセシビリティに配慮しつつ、意図的な「わずかな読みにくさ」を残す
+- `prefers-reduced-motion` 対応
+- スキップリンク・ARIA・キーボード操作対応
 
-### 実装済み機能
-- 鳥居をくぐるランディング演出（クリック / スクロール）
+### 実装済み機能（Phase 6時点）
+
+- 鳥居をくぐるランディング演出（クリック / スクロール / スワイプ）
+- モバイルハンバーガーメニュー
 - スクロール連動の静かなフェードイン
-- キャラクターカードの「冷たい」雰囲気
-- 記録資料セクション（モキュメンタリー風）
+- キャラクターカードの「冷たい」雰囲気＋脈動インジケータ
+- 三つの柱セクション
+- 記録資料（モキュメンタリー風）
 - 作法の表と裏の対比
-- 微細な色脈動（unease-text）
+- unease-text の微細な色脈動
+- ヘッダーのスクロール状態変化
+- OGP / Twitter Card / favicon
 - コンソールへの静かなメッセージ
 
 ---
@@ -62,7 +68,7 @@ https://aw-anonymous-writer.github.io/AWN-0007-A/
 AWN-0007-A/
 ├── index.html          # メインエントリーポイント
 ├── css/
-│   └── style.css       # 全スタイル（デザインシステム含む）
+│   └── style.css       # デザインシステム v2
 ├── js/
 │   └── main.js         # インタラクション・演出
 └── README.md
@@ -77,6 +83,7 @@ AWN-0007-A/
 - [x] Phase 3: コンテンツセクション（作品紹介・キャラ・記録・作法）
 - [x] Phase 4: インタラクション・ディテール
 - [x] Phase 5: 最終調整・デプロイ準備
+- [x] Phase 6: 本格仕上げ・大気感強化（モバイルナビ、三柱、cold indicator、アクセシビリティ、OGP、全体磨き込み）
 
 ---
 
