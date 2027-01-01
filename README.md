@@ -8,44 +8,32 @@
 **本編（カクヨム）**  
 https://kakuyomu.jp/works/11054822669966961918
 
-**Live URL (GitHub Pages 有効化後):**  
-https://aw-anonymous-writer.github.io/AWN-0007-A/
-
 ---
 
 ## ブランチ
 
-- `main` … 安定版特設サイト
-- `feature/calendar` … **物語の暦**機能追加中
+- `main` … 安定版特設サイト（カクヨムリンク済み）
+- `feature/calendar` … **物語の暦（月表示カレンダー）** 実装ブランチ
 
 ---
 
-## 物語の暦（feature/calendar）
+## 物語の暦（月表示）
 
-作品内の出来事と公開スケジュールを、**現在の日付に応じて**表示するカレンダー。
+本格的な月グリッドカレンダー。
 
-### 仕組み
+### ギミック
 
-1. `data/events.json` に日時・タイトル・話数・概要・出来事タイプを定義
-2. `js/calendar.js` がJSONを読み込み、今日の日付と比較して表示を制御
-3. 未来の出来事はタイトルを「？？？」にし、概要をぼかす
-4. タイプフィルターで表示を絞り込み可能
+- **現在の実日付**に基づき、未来の出来事は「未開封」状態になる
+  - タイトルが「？？？」
+  - 概要がぼかされる
+  - セルの透明度が下がる
+- 日付をクリックすると、その日の出来事詳細パネルが開く
+- 出来事タイプごとに色分けされたドットが表示される
+- 月送りで前後の月を閲覧可能（主に2027年1月を中心）
 
-### 出来事タイプ
+### データ
 
-| type | ラベル | 用途 |
-|------|--------|------|
-| publication | 話公開 | 各話の公開 |
-| story | 作中出来事 | 物語上の出来事 |
-| record | 記録資料 | モキュメンタリー要素 |
-| death | 死 | キャラクターの死 |
-| change | 異変 | 体温・皮膚などの変質 |
-| investigation | 調査 | 悠真の調査行動 |
-| ritual | 儀式 | 初詣・精算関連 |
-
-### データ追加方法
-
-`data/events.json` の `events` 配列にオブジェクトを追加するだけで反映される。
+`data/events.json` で管理。
 
 ```json
 {
@@ -55,35 +43,31 @@ https://aw-anonymous-writer.github.io/AWN-0007-A/
   "episode": 12,
   "title": "タイトル",
   "summary": "短い概要",
-  "type": "story",
+  "type": "change",
   "storyDate": "2027-01-15"
 }
 ```
+
+### 出来事タイプ
+
+| type | ラベル |
+|------|--------|
+| publication | 話公開 |
+| story | 作中出来事 |
+| record | 記録資料 |
+| death | 死 |
+| change | 異変 |
+| investigation | 調査 |
+| ritual | 儀式 |
 
 ---
 
 ## 技術構成
 
-- 純HTML / CSS / Vanilla JS（依存ゼロ）
+- 純HTML / CSS / Vanilla JS
 - データ駆動（JSON）
-- GitHub Pages対応
-- モバイル対応・reduced-motion対応
-
----
-
-## ディレクトリ構造（feature/calendar）
-
-```
-AWN-0007-A/
-├── index.html
-├── css/style.css
-├── js/
-│   ├── main.js
-│   └── calendar.js
-├── data/
-│   └── events.json
-└── README.md
-```
+- 月グリッド＋詳細パネル
+- モバイル対応
 
 ---
 
