@@ -7,15 +7,35 @@
     "lastUpdated": "2027-01-01"
   },
   "eventTypes": {
-    "publication": { "label": "話公開", "color": "#8B3A3A", "icon": "刊" },
-    "story": { "label": "作中出来事", "color": "#A8A29E", "icon": "事" },
-    "record": { "label": "記録資料", "color": "#6B6560", "icon": "録" },
-    "death": { "label": "死", "color": "#5A2525", "icon": "喪" },
-    "change": { "label": "異変", "color": "#B8C8C4", "icon": "変" },
-    "investigation": { "label": "調査", "color": "#7A6B5A", "icon": "調" },
-    "ritual": { "label": "儀式", "color": "#8B3A3A", "icon": "儀" }
+    "publication": { "label": "話公開", "color": "#8B3A3A", "short": "刊" },
+    "story": { "label": "作中出来事", "color": "#A8A29E", "short": "事" },
+    "record": { "label": "記録資料", "color": "#6B6560", "short": "録" },
+    "death": { "label": "死", "color": "#5A2525", "short": "喪" },
+    "change": { "label": "異変", "color": "#B8C8C4", "short": "変" },
+    "investigation": { "label": "調査", "color": "#7A6B5A", "short": "調" },
+    "ritual": { "label": "儀式", "color": "#8B3A3A", "short": "儀" }
   },
   "events": [
+    {
+      "id": "pre-miracle",
+      "date": "2026-12-24",
+      "time": "03:00",
+      "episode": null,
+      "title": "結衣の急回復",
+      "summary": "結衣の皮膚剥離が止まり、急速な上皮化が始まる。同じ時刻、同じ私鉄沿線で20代女性が原因不明の急死。",
+      "type": "story",
+      "storyDate": "2026-12-24"
+    },
+    {
+      "id": "rec01",
+      "date": "2027-01-01",
+      "time": "00:00",
+      "episode": null,
+      "title": "退院要約（抄）",
+      "summary": "結衣の退院サマリー。低体温35.4℃。生花禁止のICUで古い花瓶の水の臭い。",
+      "type": "record",
+      "storyDate": "2026-12-30"
+    },
     {
       "id": "ep01",
       "date": "2027-01-01",
@@ -37,22 +57,12 @@
       "storyDate": "2027-01-01"
     },
     {
-      "id": "rec01",
+      "id": "ritual-hatsumode",
       "date": "2027-01-01",
-      "time": "00:00",
-      "episode": null,
-      "title": "退院要約（抄）",
-      "summary": "結衣の退院サマリー。2026年12月24日午前3時頃から急速な上皮化。低体温と花瓶の水の臭い。",
-      "type": "record",
-      "storyDate": "2026-12-30"
-    },
-    {
-      "id": "story-hatsumode",
-      "date": "2027-01-01",
-      "time": "09:00",
+      "time": "09:42",
       "episode": 1,
       "title": "お礼参りの完了",
-      "summary": "橘一家が鳥居をくぐり、すべての作法を終える。精算が確定した瞬間。",
+      "summary": "鳥居をくぐり、すべての作法を終える。精算が確定した瞬間。結衣『ずっと、ぱぱとままとはなれないでいられますように。』美咲『この子のためなら、なんでもしますから。』",
       "type": "ritual",
       "storyDate": "2027-01-01"
     },
@@ -82,7 +92,7 @@
       "time": "09:00",
       "episode": 5,
       "title": "切手のない茶封筒",
-      "summary": "朽木から茶封筒が届く。同日、朽木が浴槽でヒートショックにより急死。",
+      "summary": "朽木から茶封筒が届く。同日夕方、朽木が浴槽でヒートショックにより急死。",
       "type": "publication",
       "storyDate": "2027-01-06"
     },
@@ -102,9 +112,29 @@
       "time": "12:00",
       "episode": null,
       "title": "茶封筒の便箋",
-      "summary": "『今年、お礼参りを済ませてしまった者へ。どうかこれを読んでほしい』",
+      "summary": "『今年、お礼参りを済ませてしまった者へ。どうかこれを読んでほしい。初詣は明治に作られた新しい行事ではない。』",
       "type": "record",
       "storyDate": "2027-01-06"
+    },
+    {
+      "id": "ep08",
+      "date": "2027-01-03",
+      "time": "12:00",
+      "episode": 8,
+      "title": "冷たい指先",
+      "summary": "結衣の頬と指先が、暖房の効いた部屋なのに『日陰の石灯籠』のように冷たい。",
+      "type": "publication",
+      "storyDate": "2027-01-15"
+    },
+    {
+      "id": "change-yui-cold",
+      "date": "2027-01-03",
+      "time": "12:00",
+      "episode": 8,
+      "title": "体温の低下",
+      "summary": "結衣の異変が始まる。検査値はすべて正常。",
+      "type": "change",
+      "storyDate": "2027-01-15"
     },
     {
       "id": "ep10",
@@ -127,16 +157,6 @@
       "storyDate": "2027-01-18"
     },
     {
-      "id": "change-yui-cold",
-      "date": "2027-01-03",
-      "time": "12:00",
-      "episode": 8,
-      "title": "冷たい指先",
-      "summary": "結衣の頬と指先が、暖房の効いた部屋なのに『日陰の石灯籠』のように冷たい。",
-      "type": "change",
-      "storyDate": "2027-01-15"
-    },
-    {
       "id": "ep15",
       "date": "2027-01-06",
       "time": "21:00",
@@ -157,12 +177,22 @@
       "storyDate": "2027-02-01"
     },
     {
+      "id": "ep17",
+      "date": "2027-01-07",
+      "time": "21:00",
+      "episode": 17,
+      "title": "地図から消えた大字",
+      "summary": "山奥の『大字 禍野（まがの）』が明治30年代に不自然に抹消されていたことを知る。",
+      "type": "publication",
+      "storyDate": "2027-02-10"
+    },
+    {
       "id": "ep20",
       "date": "2027-01-09",
       "time": "21:00",
       "episode": 20,
       "title": "午前三時の照合",
-      "summary": "結衣の急回復日時と、同じ私鉄沿線の20代女性の急死日時が完全に一致していることに気づく。",
+      "summary": "結衣の急回復日時と、同じ私鉄沿線の20代女性の急死日時が完全に一致していることに気づく。悠真は最初の嘔吐をする。",
       "type": "publication",
       "storyDate": "2027-02-20"
     },
@@ -177,22 +207,72 @@
       "storyDate": "2026-12-24"
     },
     {
-      "id": "change-yui-skin",
+      "id": "ep27",
+      "date": "2027-01-12",
+      "time": "21:00",
+      "episode": 27,
+      "title": "踏み倒された約束",
+      "summary": "現代人の踏み倒しが負債を膨張させていると判明。悠真は自分の就活時代のサボりを思い出し、血の気が引く。",
+      "type": "publication",
+      "storyDate": "2027-04-01"
+    },
+    {
+      "id": "ep34",
+      "date": "2027-01-16",
+      "time": "21:00",
+      "episode": 34,
+      "title": "花瓶の水",
+      "summary": "真夏の夜なのに寝室が薄ら寒い。結衣の口元から仏花の花瓶の水のような腐臭が漂う。美咲は『いい匂いじゃない』とうっとり笑う。",
+      "type": "publication",
+      "storyDate": "2027-07-01"
+    },
+    {
+      "id": "change-smell",
+      "date": "2027-01-16",
+      "time": "21:00",
+      "episode": 34,
+      "title": "匂いの侵食",
+      "summary": "仏花の水の腐臭。結衣のセリフから『！』が消える。",
+      "type": "change",
+      "storyDate": "2027-07-01"
+    },
+    {
+      "id": "ep36",
       "date": "2027-01-17",
       "time": "21:00",
       "episode": 36,
       "title": "浴室の指先",
       "summary": "結衣の白い皮膚が、冷たくふやけた和紙のようにヌルッとズレる。痛みはない。",
+      "type": "publication",
+      "storyDate": "2027-07-10"
+    },
+    {
+      "id": "change-skin",
+      "date": "2027-01-17",
+      "time": "21:00",
+      "episode": 36,
+      "title": "皮膚のズレ",
+      "summary": "無痛で表皮が冷たくふやけた和紙のように横へズレて浮く。",
       "type": "change",
-      "storyDate": "2027-07-01"
+      "storyDate": "2027-07-10"
+    },
+    {
+      "id": "ep39",
+      "date": "2027-01-19",
+      "time": "12:00",
+      "episode": 39,
+      "title": "真夜中の台所",
+      "summary": "美咲と結衣が神棚のお供えの生米・餅・粗塩を、幸せそうな顔で『いただきます』と噛む。",
+      "type": "publication",
+      "storyDate": "2027-08-15"
     },
     {
       "id": "change-offering",
       "date": "2027-01-19",
       "time": "12:00",
       "episode": 39,
-      "title": "真夜中の台所",
-      "summary": "美咲と結衣が神棚のお供えの生米・餅・粗塩を、幸せそうな顔で『いただきます』と噛む。",
+      "title": "お供え物への変質",
+      "summary": "普通の食事を受け付けず、神棚の生米や塩をうっとり噛む。",
       "type": "change",
       "storyDate": "2027-08-15"
     },
@@ -207,14 +287,34 @@
       "storyDate": "2027-10-30"
     },
     {
-      "id": "story-magano",
+      "id": "ep50",
       "date": "2027-01-25",
       "time": "21:00",
       "episode": 50,
       "title": "禍野の鳥居",
       "summary": "雪の森の奥、杉の根に半ば飲まれた古びた鳥居。くぐった先だけ足元が生ぬるく湿る。",
+      "type": "publication",
+      "storyDate": "2027-11-25"
+    },
+    {
+      "id": "story-magano",
+      "date": "2027-01-25",
+      "time": "21:00",
+      "episode": 50,
+      "title": "禍野への到達",
+      "summary": "地図から消された集落の鳥居をくぐる。",
       "type": "story",
       "storyDate": "2027-11-25"
+    },
+    {
+      "id": "ep51",
+      "date": "2027-01-26",
+      "time": "12:00",
+      "episode": 51,
+      "title": "拝殿の奥",
+      "summary": "ご神体ではなく、岩盤を掘り抜いた底なしの暗い穴。何百年分もの禍津日が澱む巨大な溜め。",
+      "type": "publication",
+      "storyDate": "2027-11-26"
     },
     {
       "id": "ep60",
